@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Torcia</string>
+    <string name="no_flash">Questo telefono non ha la torcia.</string>
+    <string name="busy">In questo momento non è possibile accendere o spegnere la torcia. Un\'altra app sta usando la fotocamera.</string>
+    <string name="light_on">La torcia è accesa. Tocchi per spegnerla.</string>
+    <string name="light_off">La torcia è spenta. Tocchi per accenderla.</string>
+    <string name="notification_on">La torcia è accesa</string>
+    <string name="turn_off">Spegni</string>
+</resources>

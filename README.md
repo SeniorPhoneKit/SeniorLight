@@ -5,7 +5,8 @@ A very simple flashlight for Android, made for seniors.
 Tap it once: the light goes on. Tap it again: the light goes off. Nothing else
 opens, there is nothing to set up and nothing to read.
 
-English and German. The app follows the phone's language.
+English and German. What the senior sees is also in French, Italian,
+Portuguese, Spanish and Dutch. The app follows the phone's language.
 
 [Deutsch weiter unten](#seniorlight-deutsch)
 
@@ -103,7 +104,8 @@ Eine ganz einfache Taschenlampe für Android, gemacht für Senioren.
 Einmal tippen: das Licht geht an. Noch einmal tippen: das Licht geht aus. Sonst
 öffnet sich nichts, es gibt nichts einzustellen und nichts zu lesen.
 
-Deutsch und Englisch. Die App folgt der Sprache des Telefons.
+Deutsch und Englisch. Was die Seniorin oder der Senior sieht, gibt es auch auf
+Französisch, Italienisch, Portugiesisch, Spanisch und Niederländisch. Die App folgt der Sprache des Telefons.
 
 ## Was man sieht
 

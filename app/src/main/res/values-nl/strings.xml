@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Zaklamp</string>
+    <string name="no_flash">Deze telefoon heeft geen zaklamp.</string>
+    <string name="busy">De zaklamp kan nu niet aan of uit. Een andere app gebruikt de camera.</string>
+    <string name="light_on">De zaklamp is aan. Tik om hem uit te zetten.</string>
+    <string name="light_off">De zaklamp is uit. Tik om hem aan te zetten.</string>
+    <string name="notification_on">De zaklamp is aan</string>
+    <string name="turn_off">Uitzetten</string>
+</resources>

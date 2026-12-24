@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Lampe de poche</string>
+    <string name="no_flash">Ce téléphone n\'a pas de lampe de poche.</string>
+    <string name="busy">La lampe de poche ne peut pas être allumée ou éteinte pour le moment. Une autre application utilise l\'appareil photo.</string>
+    <string name="light_on">La lampe de poche est allumée. Touchez pour l\'éteindre.</string>
+    <string name="light_off">La lampe de poche est éteinte. Touchez pour l\'allumer.</string>
+    <string name="notification_on">La lampe de poche est allumée</string>
+    <string name="turn_off">Éteindre</string>
+</resources>

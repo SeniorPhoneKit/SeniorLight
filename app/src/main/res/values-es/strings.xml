@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what the senior sees. The helper's texts are left out on purpose and appear in English. -->
+<resources>
+    <string name="app_name">Linterna</string>
+    <string name="no_flash">Este teléfono no tiene linterna.</string>
+    <string name="busy">Ahora mismo no se puede encender ni apagar la linterna. Otra aplicación está usando la cámara.</string>
+    <string name="light_on">La linterna está encendida. Toque para apagarla.</string>
+    <string name="light_off">La linterna está apagada. Toque para encenderla.</string>
+    <string name="notification_on">La linterna está encendida</string>
+    <string name="turn_off">Apagar</string>
+</resources>

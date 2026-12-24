@@ -122,3 +122,11 @@ no dot sits on the icon.
   still does the right thing, because it asks the system for the real state.
 - While another app holds the camera, the torch is unavailable; a tap shows a
   message.
+
+## Languages
+
+`values` (English) and `values-de` are complete. `values-fr`, `-it`, `-pt-rPT`,
+`-es` and `-nl` hold only what the senior sees; Android shows the helper's texts
+in English there. Lint cannot tell a left-out text from a forgotten one, so its
+`MissingTranslation` check is off and `TranslationsTest` checks that German is
+complete, that the five others hold the same texts, and that placeholders match.
