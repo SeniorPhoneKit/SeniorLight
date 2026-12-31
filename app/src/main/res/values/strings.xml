@@ -7,5 +7,6 @@
     <string name="light_off">Flashlight is off. Tap to turn it on.</string>
     <string name="widget_description">Tap to switch the flashlight on or off.</string>
     <string name="notification_on">Flashlight is on</string>
+    <string name="notification_auto_off">Goes off by itself after 1 hour.</string>
     <string name="turn_off">Turn off</string>
 </resources>

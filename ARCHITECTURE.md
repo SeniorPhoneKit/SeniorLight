@@ -15,7 +15,9 @@ the same face does the same, for launchers that do not redraw the swapped icon.
 | `LightWidget` | Optional home-screen widget: one disc showing `ic_launcher_on`/`ic_launcher_off`, a tap goes to `ToggleReceiver`. Redrawn whenever `Torch` remembers a new state; never on a timer (`updatePeriodMillis="0"`). |
 | `AutomationReceiver` | Exported; takes `LIGHT_ON`/`LIGHT_OFF`/`LIGHT_TOGGLE` broadcasts from automation apps and calls `Torch.switchTo`, via `goAsync()`. See "Automation". |
 | `Automation` | Pure: the action names and which command (on/off/toggle) an action stands for, lenient about case and spaces. Unit tested. |
-| `ToggleReceiver` | Target of the widget (toggle) and of the notification's Turn off (its own action, `switchTo(false)`, so a stale notification never switches on), via `goAsync()`. |
+| `AutoOff` | Switches a forgotten light off after an hour, blinking before. See "Off by itself". |
+| `OffPlan` | Pure: when to blink and when to switch off. Unit tested. |
+| `ToggleReceiver` | Target of the widget (toggle) and of the notification's Turn off (its own action, `switchTo(false)`, so a stale notification never switches on), and of `AutoOff`'s alarm, via `goAsync()`. |
 | `BootReceiver` | After a restart or an app update (`MY_PACKAGE_REPLACED`; the update ends the process, so the system turns the light off) the light is off: puts the remembered state, icon and widget back to "off". Acts only on those two actions, since it is exported. |
 | `LightService` | Foreground service (type `specialUse`) that runs only while the light is on. See below. |
 | `StartGate` | Pure: holds back a stop of `LightService` while a `startForegroundService()` is not yet answered by `onStartCommand`. Unit tested. See below. |
@@ -96,6 +98,34 @@ process and the light alone.
   are allowed. The app never asks: a tap must only switch the light. The service
   keeps the process alive either way.
 
+## Off by itself
+
+`AutoOff` runs from `Torch.set(on)` until the light goes off by any route. At
+55, 58 and 59 minutes it blinks three times, vibrating with each blink; 30, 20,
+10, 5, 3, 2 and 1 seconds before the end it only vibrates; at 60 minutes it switches off (`OffPlan`).
+No setting; switching on again starts the hour anew.
+
+- **Blinking is not switching.** `Torch.flash` moves only the lamp. The system
+  reports each blink as "off", so `LightApp` ignores that report while
+  `AutoOff.dark()`, or icon, widget and service would follow. An "off" in the
+  lit half is real (quick settings) and ends everything. A tap in the dark half
+  means off, although the system says it is off already (`Torch.run`).
+- **Half a second dark, half a second lit**: well below the three flashes a
+  second that can harm people with photosensitive epilepsy.
+- **Vibrating as an alarm** (`USAGE_ALARM`): Android drops other vibrations of
+  an app that is not on the screen, and this one must also be felt on silent.
+- **On time with the screen off.** The timer stands still while the phone
+  sleeps, so `AutoOff` holds a partial wake lock (at most 61 minutes). Doze
+  respects it because `LightService` is in the foreground.
+- **Without `LightService`** (a broadcast on Android 12+) Android may freeze the
+  process and the timer. An inexact alarm (10 minutes of room, no permission)
+  switches off then. A warning more than 20 s late is left out. An exact alarm
+  would need a permission meant for alarm clocks.
+- A light from the quick settings is not ours and is left alone.
+- **First report.** A command that starts the process switches the light on
+  before `LightApp` hears the state from before ("off"). That report is ignored,
+  or it would end the timer and the service at once.
+
 ## Look
 
 Two vector launcher icons on a 108dp canvas, content inside the 66dp safe zone
@@ -110,6 +140,8 @@ no dot sits on the icon.
 | Permission | Why |
 |---|---|
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | `LightService`. Granted at install, no prompt. |
+| `WAKE_LOCK` | `AutoOff` stays on time with the screen off. Granted at install. |
+| `VIBRATE` | `AutoOff` announces the end. Granted at install. |
 | `RECEIVE_BOOT_COMPLETED` | `BootReceiver` resets the icon after a restart. Granted at install. |
 
 `setTorchMode` needs no permission, and the camera is never opened. No internet.

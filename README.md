@@ -23,6 +23,12 @@ Just the app icon, which shows whether the light is on:
 The icon also follows the light when it is switched in the phone's quick
 settings, and shows "off" again after the phone restarts.
 
+**Forgotten lights go off by themselves** after 1 hour, so the battery does not
+run empty. The light blinks and the phone vibrates three times 5 minutes,
+2 minutes and 1 minute before. In the last half minute the phone vibrates 30, 20,
+10, 5, 3, 2 and 1 seconds before.
+To keep it on, tap twice (off and on again): the hour starts anew.
+
 ## Install
 
 1. Download the latest `SeniorLight-*.apk` from the
@@ -52,7 +58,9 @@ home screen. The widget can also be made bigger.
 ## Good to know
 
 - While the light is on, Android may show a small "Flashlight is on" notification
-  with **Turn off**. It keeps the light from going out by itself.
+  with **Turn off**. It keeps Android from ending the light early.
+- The hour counts for a light switched on with SeniorLight, not for one switched
+  on in the phone's quick settings.
 - If the camera is in use (for example during a video call), the light cannot be
   switched. The phone then says so.
 
@@ -77,6 +85,10 @@ shown, and the light stays on reliably.
 
 The app must have been opened (tapped) once after installing; until then
 Android does not deliver broadcasts to it.
+
+`LIGHT_ON` while the light is on starts the hour until it goes off by itself anew.
+After a broadcast on Android 12 and newer it can go off some minutes late and
+without blinking or vibrating.
 
 **Example (Trigly):** action *Fire intent*, send mode *Broadcast*, action
 `app.phueber.seniorlight.action.LIGHT_ON`, package `app.phueber.seniorlight`.
@@ -118,6 +130,12 @@ Nur das App-Symbol, und es zeigt, ob das Licht an ist:
 Das Symbol folgt dem Licht auch, wenn es in den Schnelleinstellungen des Telefons
 geschaltet wurde, und zeigt nach einem Neustart wieder „aus“.
 
+**Ein vergessenes Licht geht von selbst aus,** und zwar nach 1 Stunde, damit der
+Akku nicht leer wird. 5 Minuten, 2 Minuten und 1 Minute vorher blinkt es dreimal, und das
+Telefon vibriert dazu. In der letzten halben Minute vibriert es 30, 20, 10, 5, 3,
+2 und 1 Sekunden vorher.
+Soll es an bleiben, zweimal tippen (aus und wieder an): Die Stunde beginnt neu.
+
 ## Installieren
 
 1. Die neueste `SeniorLight-*.apk` auf der Seite
@@ -150,8 +168,10 @@ Das Widget lässt sich auch größer ziehen.
 ## Gut zu wissen
 
 - Solange das Licht an ist, zeigt Android eventuell eine kleine Mitteilung
-  „Taschenlampe ist an“ mit **Ausschalten**. Sie sorgt dafür, dass das Licht nicht
-  von selbst ausgeht.
+  „Taschenlampe ist an“ mit **Ausschalten**. Sie sorgt dafür, dass Android das
+  Licht nicht vorzeitig beendet.
+- Die Stunde gilt für ein Licht, das mit SeniorLight eingeschaltet wurde, nicht
+  für eines aus den Schnelleinstellungen des Telefons.
 - Wenn die Kamera benutzt wird (zum Beispiel bei einem Videoanruf), lässt sich das
   Licht nicht schalten. Das Telefon zeigt dann einen Hinweis.
 
@@ -176,6 +196,10 @@ Apps einblenden“) erscheint nichts, und das Licht bleibt zuverlässig an.
 
 Die App muss nach der Installation einmal geöffnet (angetippt) worden sein;
 vorher stellt Android ihr keine Broadcasts zu.
+
+`LIGHT_ON` bei eingeschaltetem Licht lässt die Stunde bis zum Ausgehen neu
+beginnen. Nach einem Broadcast kann es ab Android 12 einige Minuten später und
+ohne Blinken und Vibrieren ausgehen.
 
 **Beispiel (Trigly):** Aktion *Intent senden*, Sendeart *Broadcast*, Aktion
 `app.phueber.seniorlight.action.LIGHT_ON`, Paket `app.phueber.seniorlight`.

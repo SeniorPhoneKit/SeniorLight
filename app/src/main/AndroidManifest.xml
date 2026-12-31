@@ -3,12 +3,15 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!-- CameraManager.setTorchMode needs no permission, and the app never opens the
-         camera. All three below are install-time permissions (no prompt):
-         LightService keeps the process alive while the light is on, and
+         camera. All five below are install-time permissions (no prompt):
+         LightService keeps the process alive while the light is on, WAKE_LOCK lets
+         AutoOff switch it off on time with the screen off, VIBRATE announces it, and
          BootReceiver resets the icon and widget to "off" after a restart
          (MY_PACKAGE_REPLACED, for the same reset after an update, needs no permission). -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-feature
         android:name="android.hardware.camera.flash"

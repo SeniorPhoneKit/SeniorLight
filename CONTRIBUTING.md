@@ -6,7 +6,8 @@ together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 ## Ground rules
 
 - **Simplicity is the product.** One tap on, one tap off. No screen, no
-  brightness, no strobe, no SOS, no timer, no settings. A pull request that adds
+  brightness, no strobe, no SOS, no settings. The one timer (off after an
+  hour, `AutoOff`) needs nobody to set it. A pull request that adds
   a feature will most likely be declined; one that removes complexity is welcome.
 - **No dependencies.** Plain Java against the Android platform APIs. No
   AndroidX, Kotlin, Compose or third-party libraries. `testImplementation` of
@@ -31,7 +32,7 @@ gitignored `local.properties` containing `sdk.dir=/path/to/Android/Sdk`.
 
 Unit tests carry the weight; device testing is kept minimal.
 
-    ./gradlew test        # JVM unit tests (CameraPick)
+    ./gradlew test        # JVM unit tests (CameraPick, Automation, StartGate, OffPlan)
     ./gradlew lint
     scripts/smoke.sh      # on a device or emulator: the app icon switches the light on and off
 

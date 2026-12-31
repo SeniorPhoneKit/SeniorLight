@@ -33,6 +33,9 @@ final class Torch {
     private static final ArrayDeque<Runnable> queue = new ArrayDeque<>();
     private static boolean busy;
 
+    /** Whether the last switch of ours was "on"; see LightApp. */
+    private static boolean switchedOn;
+
     /** The camera whose flash is the flashlight, or null if the phone has none. */
     static String cameraId(CameraManager cm) {
         List<CameraPick.Cam> cams = new ArrayList<>();
@@ -84,7 +87,32 @@ final class Torch {
         queue.poll().run();
     }
 
-    private static void run(Context ctx, Boolean want, Runnable done) {
+    /** A switch is in progress. */
+    static boolean busy() {
+        return busy;
+    }
+
+    static boolean switchedOn() {
+        return switchedOn;
+    }
+
+    /** Only the lamp, for a blink: icon, widget and service go on showing "on". False if it cannot. */
+    static boolean flash(Context app, boolean on) {
+        CameraManager cm = app.getSystemService(CameraManager.class);
+        String id = cm == null ? null : cameraId(cm);
+        if (id == null) return false;
+        try {
+            cm.setTorchMode(id, on);
+            return true;
+        } catch (CameraAccessException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    private static void run(Context ctx, Boolean wanted, Runnable done) {
+        // In the dark half of a blink the system says "off", but the light counts as
+        // on: a tap then means off.
+        Boolean want = AutoOff.stopBlinking() && wanted == null ? Boolean.FALSE : wanted;
         Context app = ctx.getApplicationContext();
         CameraManager cm = app.getSystemService(CameraManager.class);
         String id = cm == null ? null : cameraId(cm);
@@ -136,7 +164,14 @@ final class Torch {
         try {
             cm.setTorchMode(id, on);
             remember(app, on);
-            if (on) LightService.start(app); else LightService.stop(app);
+            switchedOn = on;
+            if (on) {
+                LightService.start(app);
+                AutoOff.start(app);
+            } else {
+                AutoOff.cancel();
+                LightService.stop(app);
+            }
         } catch (CameraAccessException | RuntimeException e) {
             toast(app, R.string.busy);
         }

@@ -56,6 +56,7 @@ public final class LightService extends Service {
         Notification n = new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(R.drawable.ic_flashlight_on)
                 .setContentTitle(getString(R.string.notification_on))
+                .setContentText(getString(R.string.notification_auto_off))
                 .setContentIntent(off)
                 .addAction(new Notification.Action.Builder(null, getString(R.string.turn_off), off).build())
                 .setOngoing(true)
