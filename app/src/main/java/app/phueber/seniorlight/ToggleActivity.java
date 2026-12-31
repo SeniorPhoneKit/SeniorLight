@@ -13,6 +13,13 @@ public final class ToggleActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            // Android made this activity anew (a configuration change on a busy
+            // phone): the tap was handled, a second switch would undo it.
+            finish();
+            overridePendingTransition(0, 0);
+            return;
+        }
         Automation.Command c = Automation.parse(getIntent().getAction());
         Torch.switchTo(this, c == null ? null : Automation.target(c), () -> {
             finish();
